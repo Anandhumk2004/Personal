@@ -128,7 +128,7 @@ button {
 
     <div id="countdown"></div>
 
-    <img src="/Image.jpeg" class="main">
+    <img src="Image.jpeg" class="main">
 
     <div id="typing"></div>
 
@@ -181,10 +181,8 @@ function typeWriter() {
 }
 typeWriter();
 
-const today = new Date("2026-05-27T00:00:00");
-let birthday = new Date(2026, 4, 27, 0, 0, 0);
 
-if (today > birthday) birthday.setFullYear(today.getFullYear() + 1);
+let birthday = new Date(2026, 4, 27, 0, 0, 0);
 
 let triggered = false;
 
@@ -194,7 +192,9 @@ function updateCountdown() {
 
     if (diff <= 0 && !triggered) {
         triggered = true;
-        document.getElementById("countdown").innerHTML = "🎉 It's Your Day! 🎉";
+        document.getElementById("countdown").innerHTML =
+            "🎉 It's Your Day! 🎉";
+
         showSurprise();
         startConfetti();
         return;
@@ -208,7 +208,9 @@ function updateCountdown() {
     document.getElementById("countdown").innerHTML =
         `⏳ ${d}d ${h}h ${m}m ${s}s 💖`;
 }
+
 setInterval(updateCountdown,1000);
+updateCountdown();
 
 function showSurprise(){
     document.getElementById("surprise").style.display="flex";
